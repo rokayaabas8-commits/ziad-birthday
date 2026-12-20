@@ -2,328 +2,584 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday Ziad</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>24 — Happy Birthday</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper-bg: #F3F1EC;
-      --paper-card: #F9F7F3;
-      --navy: #264388;
-      --navy-dark: #1B3269;
-      --ink-muted: #556D9E;
+      --wine: #561624;
+      --wine-deep: #3d0e18;
+      --cream: #f4efe6;
+      --cream-soft: #ebe3d5;
+      --gold: #d6b36a;
+      --ink: #2b1218;
+      --muted: #6e5259;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
-      min-height: 100vh;
-      background: var(--paper-bg);
-      color: var(--navy-dark);
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background: radial-gradient(circle at top, #742133 0%, var(--wine) 48%, var(--wine-deep) 100%);
+      color: var(--ink);
+      font-family: 'Cairo', 'Amiri', sans-serif;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 20px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      overflow-x: hidden;
+    }
+
+    .gate, .envelope-stage {
+      width: 100%;
+      min-height: calc(100dvh - 48px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+      color: var(--cream);
+    }
+
+    .gate-card {
+      width: 100%;
+      background: rgba(244, 239, 230, 0.96);
+      color: var(--ink);
+      border-radius: 26px;
+      padding: 28px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(214, 179, 106, 0.55);
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0 8px;
+      direction: ltr;
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--wine);
+      background: transparent;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--wine);
+      transform: scale(1.1);
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+      direction: ltr;
+    }
+
+    .key {
+      height: 52px;
+      border: 1px solid rgba(86, 22, 36, 0.18);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--wine);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .key:active {
+      transform: scale(0.96);
+      background: var(--cream-soft);
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 280px;
+      height: 190px;
+      background: linear-gradient(160deg, #eadfc9, #d7c4a3);
+      border-radius: 18px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.42);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      cursor: pointer;
+      border: 1px solid rgba(214, 179, 106, 0.7);
+      transition: transform 0.55s ease, opacity 0.55s ease;
     }
 
-    .paper-card {
-      background: var(--paper-card);
-      border: 1px solid rgba(38, 67, 136, 0.16);
+    .envelope-flap {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 105px;
+      background: linear-gradient(180deg, #f5eee0, #decba8);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.65s ease;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+    }
+
+    .envelope-stage.open .envelope-flap {
+      transform: rotateX(175deg);
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 2;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f0d38d, #b68936 72%, #7d591a);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 0 0 2px rgba(255, 245, 214, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--wine-deep);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.45rem;
+    }
+
+    .deck-wrap {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      overflow-x: hidden;
+    }
+
+    .deck-wrap.active {
+      display: flex;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      direction: ltr;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(244, 239, 230, 0.32);
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      background: var(--gold);
+    }
+
+    .card {
+      width: 100%;
+      min-height: 455px;
+      background: var(--cream);
       border-radius: 26px;
-      box-shadow: 0 20px 50px rgba(27, 50, 105, 0.1);
-      animation: revealUp 0.55s ease both;
+      padding: 24px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(214, 179, 106, 0.55);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      animation: fadeCard 0.32s ease;
+    }
+
+    .card.active {
+      display: flex;
+    }
+
+    @keyframes fadeCard {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--wine);
+      background: rgba(86, 22, 36, 0.08);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .milestone-24 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.5rem;
+      line-height: 1;
+      font-weight: 600;
+      background: linear-gradient(135deg, #561624 0%, #b68936 50%, #561624 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
     }
 
     .photo-frame {
-      position: relative;
-      background: #fff;
-      padding: 10px 10px 14px;
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 4 / 5;
       border-radius: 18px;
-      border: 1px solid rgba(38, 67, 136, 0.14);
-      box-shadow: 0 12px 26px rgba(27, 50, 105, 0.08);
+      overflow: hidden;
+      background: #e6dfd3;
+      border: 4px solid #fff;
+      box-shadow: 0 12px 28px rgba(43, 18, 24, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .photo-frame img {
+    .photo-frame img,
+    .photo-frame canvas {
       width: 100%;
-      height: 250px;
+      height: 100%;
       object-fit: cover;
-      object-position: center 20%;
-      border-radius: 12px;
       display: block;
     }
 
-    .photo-tape {
-      position: absolute;
-      top: -11px;
-      left: 26px;
-      width: 92px;
-      height: 26px;
-      background: rgba(213, 209, 200, 0.84);
-      border-left: 1px dashed rgba(38, 67, 136, 0.18);
-      border-right: 1px dashed rgba(38, 67, 136, 0.18);
-      transform: rotate(-16deg);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-      border-radius: 3px;
-      z-index: 15;
-      pointer-events: none;
+    .letter-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      line-height: 1.95;
+      color: var(--ink);
+      margin: 0;
     }
 
-    .envelope-3d {
-      perspective: 1000px;
-      animation: floatSlow 4s ease-in-out infinite;
+    .wish-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: right;
     }
 
-    .envelope-shell {
-      position: relative;
-      background: linear-gradient(160deg, #2d4d99, var(--navy-dark));
-      border-radius: 22px;
-      padding: 28px 22px;
-      color: #fff;
-      cursor: pointer;
-      transform-style: preserve-3d;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 18px 34px rgba(27, 50, 105, 0.24);
-    }
-
-    .envelope-shell.is-open {
-      transform: rotateX(12deg) translateY(-4px);
-    }
-
-    .pin-box {
-      width: 54px;
-      height: 60px;
-      text-align: center;
-      font-size: 24px;
-      font-weight: 700;
-      border-radius: 16px;
-      border: 1.5px solid rgba(38, 67, 136, 0.22);
+    .wish-list li {
       background: #fff;
-      color: var(--navy-dark);
-      outline: none;
+      border: 1px solid rgba(86, 22, 36, 0.12);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      color: var(--ink);
     }
 
-    .pin-box:focus {
-      border-color: var(--navy);
-      box-shadow: 0 0 0 3px rgba(38, 67, 136, 0.12);
+    .controls {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      direction: ltr;
     }
 
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+    .btn {
+      flex: 1;
+      height: 46px;
+      border-radius: 14px;
+      border: 0;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
     }
 
-    @keyframes shakePin {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-      60% { transform: translateX(-6px); }
-      80% { transform: translateX(6px); }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--wine-deep);
     }
 
-    @keyframes revealUp {
-      from {
-        opacity: 0;
-        transform: translateY(24px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    .btn-ghost {
+      background: rgba(244, 239, 230, 0.16);
+      color: var(--cream);
+      border: 1px solid rgba(244, 239, 230, 0.28);
+    }
+
+    .counter {
+      color: var(--cream);
+      font-size: 0.88rem;
+      min-width: 58px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <div class="w-full max-w-md">
-    <!-- شاشة PIN -->
-    <section id="lockScreen" class="paper-card relative p-7 text-center">
-      <div class="photo-tape"></div>
-      <p class="text-xs tracking-widest uppercase text-[#556D9E] mb-2" style="font-family: 'Playfair Display', serif;">
-        16 · 12 · ROUKAYA &amp; ZIAD
-      </p>
-      <h1 class="text-2xl font-bold text-[#1B3269] mb-2">أهلاً يا زياد</h1>
-      <p class="text-sm text-[#556D9E] mb-6">اكتب الرمز السري المكون من 4 أرقام لفتح الظرف</p>
-
-      <form id="pinForm">
-        <div id="pinRow" class="flex justify-center gap-2.5 mb-3" dir="ltr">
-          <input class="pin-box" type="password" inputmode="numeric" maxlength="1" required />
-          <input class="pin-box" type="password" inputmode="numeric" maxlength="1" required />
-          <input class="pin-box" type="password" inputmode="numeric" maxlength="1" required />
-          <input class="pin-box" type="password" inputmode="numeric" maxlength="1" required />
+  <main class="app">
+    <section class="gate" id="gate">
+      <div class="gate-card">
+        <div class="badge">24TH EDITION</div>
+        <h1 style="margin: 10px 0 4px; font-size: 1.5rem; color: var(--wine);">أدخل الرمز السري</h1>
+        <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">الرمز: 1612</p>
+        <div class="pin-dots" id="pinDots">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
         </div>
-        <p id="pinError" class="text-sm text-red-700 min-h-[22px] mb-3"></p>
-        <button type="submit" class="w-full rounded-2xl bg-[#264388] hover:bg-[#1B3269] text-white font-bold py-3.5 transition">
-          فتح
-        </button>
-      </form>
+        <div id="gateMsg" style="min-height: 20px; font-size: 0.85rem; color: #9b1c31;"></div>
+        <div class="keypad" id="keypad"></div>
+      </div>
     </section>
 
-    <!-- شاشة الظرف والمشغل والصور والرسالة -->
-    <main id="giftScreen" class="paper-card relative p-6 hidden">
-      <div class="photo-tape"></div>
-
-      <div class="envelope-3d mb-5">
-        <div id="envelopeBtn" class="envelope-shell text-center" role="button" tabindex="0">
-          <div class="mx-auto mb-3 w-12 h-12 rounded-full bg-[#F9F7F3] text-[#1B3269] flex items-center justify-center font-bold text-lg" style="font-family: 'Playfair Display', serif;">
-            Z
-          </div>
-          <h2 class="text-xl font-bold mb-1">ظرف عيد ميلادك</h2>
-          <p class="text-xs text-white/80">اضغط لفتح الجواب والصور وتشغيل المزيكا</p>
-        </div>
+    <section class="envelope-stage hidden" id="envelopeStage">
+      <p style="margin: 0; font-size: 1rem; opacity: 0.92;">اضغط على الختم لفتح الظرف</p>
+      <div class="envelope-box" id="envelopeBox" role="button" tabindex="0" aria-label="فتح الظرف">
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">24</div>
       </div>
+    </section>
 
-      <!-- مشغل صوتي -->
-      <div class="flex items-center justify-between gap-3 rounded-2xl bg-[#F3F1EC] border border-[#264388]/15 px-4 py-3 mb-5">
-        <div>
-          <p class="text-sm font-bold text-[#1B3269]">مشغل التهنئة</p>
-          <p id="trackStatus" class="text-xs text-[#556D9E]">متوقف</p>
+    <section class="deck-wrap" id="deckWrap">
+      <div class="progress-row" id="progressRow"></div>
+
+      <article class="card active">
+        <span class="badge">CARD 01 / 06</span>
+        <svg width="96" height="86" viewBox="0 0 96 86" fill="none" aria-hidden="true">
+          <polygon points="48,6 34,30 62,30" fill="#d6b36a" stroke="#561624" stroke-width="2.5" />
+          <circle cx="48" cy="7" r="4" fill="#561624" />
+          <path d="M24 38L18 22L36 32C40 30 56 30 60 32L78 22L72 38C77 45 78 58 72 68C66 78 30 78 24 68C18 58 19 45 24 38Z" fill="#fff" stroke="#561624" stroke-width="3" />
+          <circle cx="38" cy="52" r="3.5" fill="#561624" />
+          <circle cx="58" cy="52" r="3.5" fill="#561624" />
+          <path d="M44 60L48 64L52 60" stroke="#561624" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <h2 class="milestone-24">24</h2>
+        <p style="margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--wine);">كل سنة وأنت طيب يا حبيبي</p>
+        <p style="margin: 0; color: var(--muted); font-size: 0.95rem;">بداية جديدة مليانة نور وراحة بال</p>
+      </article>
+
+      <article class="card">
+        <span class="badge">CARD 02 / 06</span>
+        <div class="photo-frame" id="photoFrame">
+          <img id="memoryImg" src="photo-us.jpg" alt="Memory" />
+          <canvas id="memoryCanvas" width="600" height="750" class="hidden"></canvas>
         </div>
-        <button id="musicBtn" type="button" class="rounded-xl bg-[#264388] text-white text-sm font-bold px-4 py-2">
-          تشغيل
-        </button>
+        <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">أجمل تفصيلة في كل سنة بتعدي</p>
+      </article>
+
+      <article class="card">
+        <span class="badge">CARD 03 / 06</span>
+        <p class="letter-text">
+          كل سنة وأنت طيب يا حبيبي، وجودك لوحده بيخلي الأيام ليها معنى أدفى. ربنا يحفظك ليا يا حبيبي ويا روحي، ويجعل سنة 24 كلها فرحة وطمأنينة ونجاح ليك.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="badge">CARD 04 / 06</span>
+        <h3 style="margin: 0; color: var(--wine); font-size: 1.3rem;">دعوات سنة 24</h3>
+        <ul class="wish-list">
+          <li>راحة بال دايمة وخطوات كلها توفيق.</li>
+          <li>صحة وعافية وضحكة ما تفارقش وشك.</li>
+          <li>تحقيق كل حلم بتتمناه من قلبك.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="badge">CARD 05 / 06</span>
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 2.3rem; color: var(--wine);">24 • FOREVER</div>
+        <p class="letter-text">
+          في كل لحظة حلوة، بفتكر إن وجودك نعمة كبيرة في حياتي يا روحي.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="badge">CARD 06 / 06</span>
+        <h3 style="margin: 0; color: var(--wine); font-size: 1.5rem;">Happy 24th</h3>
+        <p class="letter-text">
+          كل سنة وأنت طيب يا حبيبي، وعقبال سنين كتير وأنت بخير وسعادة.
+        </p>
+      </article>
+
+      <div class="controls">
+        <button class="btn btn-ghost" id="prevBtn" type="button">السابق</button>
+        <span class="counter" id="counter">1 / 6</span>
+        <button class="btn btn-primary" id="nextBtn" type="button">التالي</button>
       </div>
-
-      <!-- المحتوى بعد فتح الظرف -->
-      <div id="letterCard" class="hidden space-y-4" style="animation: revealUp 0.45s ease both;">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <figure class="photo-frame m-0">
-            <div class="photo-tape"></div>
-            <img src="./photo-us.jpg" alt="Roukaya and Ziad" loading="lazy" />
-            <figcaption class="text-center text-xs text-[#556D9E] mt-2">Roukaya &amp; Ziad</figcaption>
-          </figure>
-
-          <figure class="photo-frame m-0">
-            <div class="photo-tape"></div>
-            <img src="./ziad.jpg" alt="Ziad" loading="lazy" />
-            <figcaption class="text-center text-xs text-[#556D9E] mt-2">16 / 12</figcaption>
-          </figure>
-        </div>
-
-        <article class="rounded-2xl bg-white border border-[#264388]/15 p-5 leading-8 text-[#1B3269]">
-          <p class="font-bold text-[#264388] mb-2">كل سنة وأنت طيب يا زياد 🎂</p>
-          <p class="text-[15px] mb-2">
-            سنة جديدة سعيدة عليك، مليانة راحة بال ونجاح وتفاصيل حلوة تفضل معاك طول السنة.
-          </p>
-          <p class="text-xs text-[#556D9E] m-0">Bazı ruhlar evvelden aşinadır birbirlerine…</p>
-        </article>
-      </div>
-    </main>
-  </div>
+    </section>
+  </main>
 
   <script>
     (function () {
-      const PIN = '1612';
-      const inputs = Array.from(document.querySelectorAll('.pin-box'));
-      const form = document.getElementById('pinForm');
-      const pinRow = document.getElementById('pinRow');
-      const pinError = document.getElementById('pinError');
-      const lockScreen = document.getElementById('lockScreen');
-      const giftScreen = document.getElementById('giftScreen');
-      const envelopeBtn = document.getElementById('envelopeBtn');
-      const letterCard = document.getElementById('letterCard');
-      const musicBtn = document.getElementById('musicBtn');
-      const trackStatus = document.getElementById('trackStatus');
+      const PASSCODE = '1612';
+      let pin = '';
+      let currentCard = 0;
 
-      inputs[0].focus();
+      const gate = document.getElementById('gate');
+      const envelopeStage = document.getElementById('envelopeStage');
+      const envelopeBox = document.getElementById('envelopeBox');
+      const deckWrap = document.getElementById('deckWrap');
+      const dots = Array.from(document.querySelectorAll('.pin-dot'));
+      const gateMsg = document.getElementById('gateMsg');
+      const keypad = document.getElementById('keypad');
+      const cards = Array.from(document.querySelectorAll('.card'));
+      const progressRow = document.getElementById('progressRow');
+      const counter = document.getElementById('counter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
 
-      inputs.forEach((el, i) => {
-        el.addEventListener('input', () => {
-          el.value = el.value.replace(/\D/g, '').slice(0, 1);
-          if (el.value && i < inputs.length - 1) inputs[i + 1].focus();
+      const keys = ['1','2','3','4','5','6','7','8','9','⌫','0','→'];
+      keys.forEach((k) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'key';
+        btn.textContent = k;
+        btn.addEventListener('click', () => handleKey(k));
+        keypad.appendChild(btn);
+      });
+
+      function renderPin() {
+        dots.forEach((d, i) => d.classList.toggle('filled', i < pin.length));
+      }
+
+      function unlockDeck() {
+        gate.classList.add('hidden');
+        envelopeStage.classList.remove('hidden');
+      }
+
+      function handleKey(k) {
+        gateMsg.textContent = '';
+        if (k === '⌫') {
+          pin = pin.slice(0, -1);
+          renderPin();
+          return;
+        }
+        if (k === '→') {
+          if (pin === PASSCODE) unlockDeck();
+          else gateMsg.textContent = 'الرمز غير صحيح';
+          return;
+        }
+        if (pin.length < 4) {
+          pin += k;
+          renderPin();
+          if (pin.length === 4) {
+            if (pin === PASSCODE) {
+              setTimeout(unlockDeck, 180);
+            } else {
+              gateMsg.textContent = 'الرمز غير صحيح';
+              setTimeout(() => {
+                pin = '';
+                renderPin();
+              }, 350);
+            }
+          }
+        }
+      }
+
+      envelopeBox.addEventListener('click', () => {
+        envelopeStage.classList.add('open');
+        setTimeout(() => {
+          envelopeStage.classList.add('hidden');
+          deckWrap.classList.add('active');
+          updateDeck();
+        }, 620);
+      });
+
+      cards.forEach((_, idx) => {
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'dot' + (idx === 0 ? ' active' : '');
+        d.setAttribute('aria-label', 'بطاقة ' + (idx + 1));
+        d.addEventListener('click', () => {
+          currentCard = idx;
+          updateDeck();
         });
-        el.addEventListener('keydown', (e) => {
-          if (e.key === 'Backspace' && !el.value && i > 0) inputs[i - 1].focus();
-        });
+        progressRow.appendChild(d);
       });
 
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const code = inputs.map((el) => el.value).join('');
-        if (code === PIN) {
-          pinError.textContent = '';
-          lockScreen.classList.add('hidden');
-          giftScreen.classList.remove('hidden');
-        } else {
-          pinError.textContent = 'الرمز غلط، جرّب تاني.';
-          pinRow.style.animation = 'none';
-          void pinRow.offsetWidth;
-          pinRow.style.animation = 'shakePin 0.35s ease';
-          inputs.forEach((el) => (el.value = ''));
-          inputs[0].focus();
+      const progressDots = Array.from(progressRow.querySelectorAll('.dot'));
+
+      function updateDeck() {
+        cards.forEach((c, i) => c.classList.toggle('active', i === currentCard));
+        progressDots.forEach((d, i) => d.classList.toggle('active', i === currentCard));
+        counter.textContent = (currentCard + 1) + ' / ' + cards.length;
+        prevBtn.disabled = currentCard === 0;
+        nextBtn.textContent = currentCard === cards.length - 1 ? 'البداية' : 'التالي';
+      }
+
+      prevBtn.addEventListener('click', () => {
+        if (currentCard > 0) {
+          currentCard -= 1;
+          updateDeck();
         }
       });
 
-      let audioCtx = null;
-      let timer = null;
-      let isPlaying = false;
-      const notes = [523.25, 659.25, 783.99, 659.25];
-      let idx = 0;
-
-      function playTone(freq) {
-        if (!audioCtx) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.05);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.85);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.9);
-      }
-
-      function startMusic() {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        audioCtx = audioCtx || new Ctx();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        isPlaying = true;
-        musicBtn.textContent = 'إيقاف';
-        trackStatus.textContent = 'شغال الآن';
-        playTone(notes[idx % notes.length]);
-        timer = setInterval(() => {
-          idx += 1;
-          playTone(notes[idx % notes.length]);
-        }, 1050);
-      }
-
-      function stopMusic() {
-        isPlaying = false;
-        musicBtn.textContent = 'تشغيل';
-        trackStatus.textContent = 'متوقف';
-        if (timer) {
-          clearInterval(timer);
-          timer = null;
-        }
-      }
-
-      function openGift() {
-        envelopeBtn.classList.add('is-open');
-        letterCard.classList.remove('hidden');
-        if (!isPlaying) startMusic();
-      }
-
-      envelopeBtn.addEventListener('click', openGift);
-      envelopeBtn.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openGift();
-        }
+      nextBtn.addEventListener('click', () => {
+        currentCard = currentCard < cards.length - 1 ? currentCard + 1 : 0;
+        updateDeck();
       });
 
-      musicBtn.addEventListener('click', () => {
-        if (isPlaying) stopMusic();
-        else startMusic();
-      });
+      const img = document.getElementById('memoryImg');
+      const canvas = document.getElementById('memoryCanvas');
+
+      function drawFallback() {
+        try {
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          ctx.fillStyle = '#f2ede2';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#2b1218';
+          ctx.textAlign = 'center';
+          ctx.font = 'bold 42px Georgia, serif';
+          ctx.fillText('24', 300, 140);
+          ctx.font = 'italic 34px Georgia, serif';
+          ctx.fillText('Memory Keepsake', 300, 650);
+
+          ctx.strokeStyle = '#2b1218';
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.arc(235, 355, 68, 0, Math.PI * 2);
+          ctx.arc(365, 355, 68, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.roundRect(165, 430, 270, 155, 58);
+          ctx.stroke();
+
+          img.classList.add('hidden');
+          canvas.classList.remove('hidden');
+        } catch (_) {}
+      }
+
+      img.addEventListener('error', drawFallback, { once: true });
+      if (img.complete && img.naturalWidth === 0) drawFallback();
     })();
   </script>
 </body>
