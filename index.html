@@ -1,15 +1,12 @@
-
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday Ziad</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper-bg: #F3F1EC;
@@ -17,6 +14,7 @@
       --navy: #264388;
       --navy-dark: #1B3269;
       --ink-muted: #556D9E;
+      --border-soft: rgba(38, 67, 136, 0.16);
     }
 
     * {
@@ -24,102 +22,181 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
       min-height: 100vh;
-      background-color: var(--paper-bg);
+      background: var(--paper-bg);
+      color: var(--navy-dark);
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .card {
+      background: var(--paper-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 18px 45px rgba(27, 50, 105, 0.08);
+      animation: revealUp 0.55s ease both;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      letter-spacing: 0.06em;
       color: var(--navy);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
+      background: rgba(38, 67, 136, 0.08);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
 
-    /* Subtle SVG paper grain overlay + cream linen background */
-    .paper-surface {
-      background-color: var(--paper-bg);
-      background-image:
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.055'/%3E%3C/svg%3E"),
-        radial-gradient(rgba(38, 67, 136, 0.03) 1px, transparent 0);
-      background-size: 180px 180px, 24px 24px;
+    h1, h2 {
+      margin: 0 0 10px;
+      color: var(--navy-dark);
+      font-weight: 700;
     }
 
-    .font-script {
-      font-family: 'Dancing Script', 'Caveat', cursive;
+    p.muted {
+      margin: 0 0 20px;
+      color: var(--ink-muted);
+      font-size: 15px;
+      line-height: 1.7;
     }
 
-    .font-hand {
-      font-family: 'Caveat', cursive;
+    .pin-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      direction: ltr;
+      margin: 18px 0 14px;
     }
 
-    .font-arabic {
-      font-family: 'Cairo', sans-serif;
+    .pin-input {
+      width: 56px;
+      height: 62px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      background: #fff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      outline: none;
+      transition: border-color 0.2s, transform 0.2s;
     }
 
-    /* Pill paper button */
-    .paper-btn {
-      background: linear-gradient(180deg, #FAF8F4 0%, #EAE5DC 100%);
-      color: var(--navy);
-      border: 1.5px solid rgba(38, 67, 136, 0.28);
-      box-shadow: 0 7px 18px rgba(38, 67, 136, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .paper-btn:hover {
+    .pin-input:focus {
+      border-color: var(--navy);
       transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(38, 67, 136, 0.14);
     }
 
-    .paper-btn:active {
-      transform: scale(0.97);
+    .shake {
+      animation: shakePin 0.35s ease;
     }
 
-    /* Envelope 3D slide animation */
-    .envelope-flap {
-      transform-origin: top center;
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    .error-msg {
+      min-height: 22px;
+      text-align: center;
+      color: #b42318;
+      font-size: 14px;
+      margin-bottom: 12px;
     }
 
-    .envelope-open .envelope-flap {
-      transform: rotateX(-168deg);
-      opacity: 0.22;
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
     }
 
-    .envelope-card {
-      transform: translateY(12px) rotate(-1.5deg);
-      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
     }
 
-    .envelope-open .envelope-card {
-      transform: translateY(-58px) rotate(-1deg);
+    .btn-primary:hover {
+      background: var(--navy-dark);
     }
 
-    .screen-fade-out {
-      opacity: 0;
-      transform: scale(1.03);
-      transition: opacity 0.42s ease, transform 0.42s ease;
+    .btn-secondary {
+      background: rgba(38, 67, 136, 0.1);
+      color: var(--navy-dark);
+      margin-top: 12px;
     }
 
-    /* Tape sticker on photos */
+    .hidden {
+      display: none;
+    }
+
+    .envelope-box {
+      position: relative;
+      background: linear-gradient(160deg, #2d4d99, var(--navy-dark));
+      color: #fff;
+      border-radius: 20px;
+      padding: 26px 22px;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      animation: floatSlow 4s ease-in-out infinite;
+      margin-bottom: 18px;
+    }
+
+    .envelope-box .seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--paper-card);
+      color: var(--navy-dark);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .letter {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 22px 20px;
+      line-height: 1.95;
+      font-size: 16px;
+      color: var(--navy-dark);
+      animation: revealUp 0.45s ease both;
+    }
+
     .photo-tape {
-      position: absolute;
-      top: -11px;
-      left: 26px;
-      width: 92px;
-      height: 26px;
+      display: inline-block;
       background: rgba(213, 209, 200, 0.84);
       border-left: 1px dashed rgba(38, 67, 136, 0.18);
       border-right: 1px dashed rgba(38, 67, 136, 0.18);
-      transform: rotate(-16deg);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      transform: rotate(-4deg);
+      padding: 2px 10px;
       border-radius: 3px;
-      z-index: 15;
-      pointer-events: none;
+      font-size: 13px;
+      color: var(--navy-dark);
+      margin-bottom: 12px;
     }
 
-    /* Animations */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+      50% { transform: translateY(-6px); }
     }
 
     @keyframes shakePin {
@@ -131,6 +208,171 @@
     }
 
     @keyframes revealUp {
-      from {
-        opacity: 0;
-        transform: translateY(24px) scale(0.985);
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- شاشة الباسورد -->
+    <section id="lockScreen" class="card" aria-label="شاشة الدخول">
+      <div class="badge">PRIVATE INVITATION</div>
+      <h1>أهلاً يا زياد</h1>
+      <p class="muted">أدخل رمز الدخول المكون من 4 أرقام لفتح رسالتك.</p>
+
+      <form id="pinForm">
+        <div id="pinRow" class="pin-row">
+          <input class="pin-input" type="password" inputmode="numeric" maxlength="1" autocomplete="one-time-code" required />
+          <input class="pin-input" type="password" inputmode="numeric" maxlength="1" autocomplete="one-time-code" required />
+          <input class="pin-input" type="password" inputmode="numeric" maxlength="1" autocomplete="one-time-code" required />
+          <input class="pin-input" type="password" inputmode="numeric" maxlength="1" autocomplete="one-time-code" required />
+        </div>
+        <div id="errorMsg" class="error-msg"></div>
+        <button class="btn btn-primary" type="submit">فتح الظرف</button>
+      </form>
+    </section>
+
+    <!-- شاشة الرسالة -->
+    <main id="giftScreen" class="card hidden" aria-label="رسالة عيد الميلاد">
+      <div class="badge">HAPPY BIRTHDAY ZIAD</div>
+
+      <div id="envelopeTrigger" class="envelope-box" role="button" tabindex="0">
+        <div class="seal">Z</div>
+        <h2>اضغط لفتح الرسالة</h2>
+        <p style="margin: 0; opacity: 0.9; font-size: 14px;">مع نغمة هادئة للترحيب</p>
+      </div>
+
+      <article id="letterBox" class="letter hidden">
+        <div class="photo-tape">16 / 12</div>
+        <p style="margin-top: 0;">كل سنة وأنت طيب يا زياد،</p>
+        <p>
+          أتمنى لك سنة مليانة راحة بال، ونجاحات حقيقية، وأيام حلوة تفضل فاكرها دايماً.
+          شكراً على وجودك وعلى كل لحظة جميلة جمعتنا.
+        </p>
+        <p style="margin-bottom: 0; font-weight: 700; color: var(--navy);">عيد ميلاد سعيد 🎂</p>
+      </article>
+
+      <button id="soundBtn" class="btn btn-secondary hidden" type="button">تشغيل / إيقاف النغمة</button>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const CORRECT_PIN = '1612';
+      const inputs = Array.from(document.querySelectorAll('.pin-input'));
+      const form = document.getElementById('pinForm');
+      const pinRow = document.getElementById('pinRow');
+      const errorMsg = document.getElementById('errorMsg');
+      const lockScreen = document.getElementById('lockScreen');
+      const giftScreen = document.getElementById('giftScreen');
+      const envelopeTrigger = document.getElementById('envelopeTrigger');
+      const letterBox = document.getElementById('letterBox');
+      const soundBtn = document.getElementById('soundBtn');
+
+      inputs[0].focus();
+
+      inputs.forEach((input, idx) => {
+        input.addEventListener('input', () => {
+          input.value = input.value.replace(/\D/g, '').slice(0, 1);
+          if (input.value && idx < inputs.length - 1) {
+            inputs[idx + 1].focus();
+          }
+        });
+
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !input.value && idx > 0) {
+            inputs[idx - 1].focus();
+          }
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = inputs.map((i) => i.value).join('');
+        if (entered === CORRECT_PIN) {
+          errorMsg.textContent = '';
+          lockScreen.classList.add('hidden');
+          giftScreen.classList.remove('hidden');
+        } else {
+          errorMsg.textContent = 'الرمز غير صحيح، جرّب مرة أخرى.';
+          pinRow.classList.remove('shake');
+          void pinRow.offsetWidth;
+          pinRow.classList.add('shake');
+          inputs.forEach((i) => (i.value = ''));
+          inputs[0].focus();
+        }
+      });
+
+      let audioCtx = null;
+      let chimeTimer = null;
+      let playing = false;
+
+      function playNote(freq, duration) {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration + 0.02);
+      }
+
+      function startChime() {
+        const notes = [523.25, 659.25, 783.99, 659.25];
+        let step = 0;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = audioCtx || new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        playing = true;
+        playNote(notes[0], 0.9);
+        chimeTimer = setInterval(() => {
+          step = (step + 1) % notes.length;
+          playNote(notes[step], 0.9);
+        }, 1100);
+      }
+
+      function stopChime() {
+        playing = false;
+        if (chimeTimer) {
+          clearInterval(chimeTimer);
+          chimeTimer = null;
+        }
+      }
+
+      function openEnvelope() {
+        envelopeTrigger.classList.add('hidden');
+        letterBox.classList.remove('hidden');
+        soundBtn.classList.remove('hidden');
+        startChime();
+      }
+
+      envelopeTrigger.addEventListener('click', openEnvelope);
+      envelopeTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+
+      soundBtn.addEventListener('click', () => {
+        if (playing) {
+          stopChime();
+          soundBtn.textContent = 'تشغيل النغمة';
+        } else {
+          startChime();
+          soundBtn.textContent = 'إيقاف النغمة';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
