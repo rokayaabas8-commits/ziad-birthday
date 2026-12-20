@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday Ziad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -14,7 +15,6 @@
       --navy: #264388;
       --navy-dark: #1B3269;
       --ink-muted: #556D9E;
-      --border-soft: rgba(38, 67, 136, 0.16);
     }
 
     * {
@@ -34,169 +34,90 @@
       padding: 24px 16px;
     }
 
-    .container {
-      width: 100%;
-      max-width: 520px;
-    }
-
-    .card {
+    .paper-card {
       background: var(--paper-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 24px;
-      padding: 28px 24px;
-      box-shadow: 0 18px 45px rgba(27, 50, 105, 0.08);
+      border: 1px solid rgba(38, 67, 136, 0.16);
+      border-radius: 26px;
+      box-shadow: 0 20px 50px rgba(27, 50, 105, 0.1);
       animation: revealUp 0.55s ease both;
     }
 
-    .badge {
-      display: inline-block;
-      font-family: 'Playfair Display', serif;
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      color: var(--navy);
-      background: rgba(38, 67, 136, 0.08);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    h1, h2 {
-      margin: 0 0 10px;
-      color: var(--navy-dark);
-      font-weight: 700;
-    }
-
-    p.muted {
-      margin: 0 0 20px;
-      color: var(--ink-muted);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    .pin-row {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      direction: ltr;
-      margin: 18px 0 14px;
-    }
-
-    .pin-input {
-      width: 56px;
-      height: 62px;
-      text-align: center;
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--navy-dark);
-      background: #fff;
-      border: 1.5px solid var(--border-soft);
-      border-radius: 16px;
-      outline: none;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .pin-input:focus {
-      border-color: var(--navy);
-      transform: translateY(-2px);
-    }
-
-    .shake {
-      animation: shakePin 0.35s ease;
-    }
-
-    .error-msg {
-      min-height: 22px;
-      text-align: center;
-      color: #b42318;
-      font-size: 14px;
-      margin-bottom: 12px;
-    }
-
-    .btn {
-      width: 100%;
-      border: 0;
-      border-radius: 14px;
-      padding: 13px 18px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s, background 0.2s;
-    }
-
-    .btn-primary {
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--navy-dark);
-    }
-
-    .btn-secondary {
-      background: rgba(38, 67, 136, 0.1);
-      color: var(--navy-dark);
-      margin-top: 12px;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    .envelope-box {
+    .photo-frame {
       position: relative;
-      background: linear-gradient(160deg, #2d4d99, var(--navy-dark));
-      color: #fff;
-      border-radius: 20px;
-      padding: 26px 22px;
-      text-align: center;
-      cursor: pointer;
-      overflow: hidden;
-      animation: floatSlow 4s ease-in-out infinite;
-      margin-bottom: 18px;
-    }
-
-    .envelope-box .seal {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: var(--paper-card);
-      color: var(--navy-dark);
-      font-family: 'Playfair Display', serif;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .letter {
       background: #fff;
-      border: 1px solid var(--border-soft);
+      padding: 10px 10px 14px;
       border-radius: 18px;
-      padding: 22px 20px;
-      line-height: 1.95;
-      font-size: 16px;
-      color: var(--navy-dark);
-      animation: revealUp 0.45s ease both;
+      border: 1px solid rgba(38, 67, 136, 0.14);
+      box-shadow: 0 12px 26px rgba(27, 50, 105, 0.08);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 12px;
+      display: block;
     }
 
     .photo-tape {
-      display: inline-block;
+      position: absolute;
+      top: -11px;
+      left: 26px;
+      width: 92px;
+      height: 26px;
       background: rgba(213, 209, 200, 0.84);
       border-left: 1px dashed rgba(38, 67, 136, 0.18);
       border-right: 1px dashed rgba(38, 67, 136, 0.18);
-      transform: rotate(-4deg);
-      padding: 2px 10px;
+      transform: rotate(-16deg);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
       border-radius: 3px;
-      font-size: 13px;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .envelope-3d {
+      perspective: 1000px;
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .envelope-shell {
+      position: relative;
+      background: linear-gradient(160deg, #2d4d99, var(--navy-dark));
+      border-radius: 22px;
+      padding: 28px 22px;
+      color: #fff;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 18px 34px rgba(27, 50, 105, 0.24);
+    }
+
+    .envelope-shell.is-open {
+      transform: rotateX(12deg) translateY(-4px);
+    }
+
+    .pin-box {
+      width: 54px;
+      height: 60px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      border-radius: 16px;
+      border: 1.5px solid rgba(38, 67, 136, 0.22);
+      background: #fff;
       color: var(--navy-dark);
-      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .pin-box:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(38, 67, 136, 0.12);
     }
 
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+      50% { transform: translateY(-7px); }
     }
 
     @keyframes shakePin {
@@ -208,107 +129,144 @@
     }
 
     @keyframes revealUp {
-      from { opacity: 0; transform: translateY(18px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- شاشة الباسورد -->
-    <section id="lockScreen" class="card" aria-label="شاشة الدخول">
-      <div class="badge">PRIVATE INVITATION</div>
-      <h1>أهلاً يا زياد</h1>
-      <p class="muted">أدخل رمز الدخول المكون من 4 أرقام لفتح رسالتك.</p>
+  <div class="w-full max-w-md">
+    <!-- شاشة PIN -->
+    <section id="lockScreen" class="paper-card relative p-7 text-center">
+      <div class="photo-tape"></div>
+      <p class="text-xs tracking-widest uppercase text-[#556D9E] mb-2" style="font-family: 'Playfair Display', serif;">
+        16 · 12 · ROUKAYA &amp; ZIAD
+      </p>
+      <h1 class="text-2xl font-bold text-[#1B3269] mb-2">أهلاً يا زياد</h1>
+      <p class="text-sm text-[#556D9E] mb-6">اكتب الرمز السري المكون من 4 أرقام لفتح الظرف</p>
 
       <form id="pinForm">
-        <div id="pinRow" class="pin-row">
-          <input class="pin-input" type="password" inputmode="numeric" maxlength="1" autocomplete="one-time-code" required />
-          <input class="pin-input" type="password" inputmode="numeric" maxlength="1" autocomplete="one-time-code" required />
-          <input class="pin-input" type="password" inputmode="numeric" maxlength="1" autocomplete="one-time-code" required />
-          <input class="pin-input" type="password" inputmode="numeric" maxlength="1" autocomplete="one-time-code" required />
+        <div id="pinRow" class="flex justify-center gap-2.5 mb-3" dir="ltr">
+          <input class="pin-box" type="password" inputmode="numeric" maxlength="1" required />
+          <input class="pin-box" type="password" inputmode="numeric" maxlength="1" required />
+          <input class="pin-box" type="password" inputmode="numeric" maxlength="1" required />
+          <input class="pin-box" type="password" inputmode="numeric" maxlength="1" required />
         </div>
-        <div id="errorMsg" class="error-msg"></div>
-        <button class="btn btn-primary" type="submit">فتح الظرف</button>
+        <p id="pinError" class="text-sm text-red-700 min-h-[22px] mb-3"></p>
+        <button type="submit" class="w-full rounded-2xl bg-[#264388] hover:bg-[#1B3269] text-white font-bold py-3.5 transition">
+          فتح
+        </button>
       </form>
     </section>
 
-    <!-- شاشة الرسالة -->
-    <main id="giftScreen" class="card hidden" aria-label="رسالة عيد الميلاد">
-      <div class="badge">HAPPY BIRTHDAY ZIAD</div>
+    <!-- شاشة الظرف والمشغل والصور والرسالة -->
+    <main id="giftScreen" class="paper-card relative p-6 hidden">
+      <div class="photo-tape"></div>
 
-      <div id="envelopeTrigger" class="envelope-box" role="button" tabindex="0">
-        <div class="seal">Z</div>
-        <h2>اضغط لفتح الرسالة</h2>
-        <p style="margin: 0; opacity: 0.9; font-size: 14px;">مع نغمة هادئة للترحيب</p>
+      <div class="envelope-3d mb-5">
+        <div id="envelopeBtn" class="envelope-shell text-center" role="button" tabindex="0">
+          <div class="mx-auto mb-3 w-12 h-12 rounded-full bg-[#F9F7F3] text-[#1B3269] flex items-center justify-center font-bold text-lg" style="font-family: 'Playfair Display', serif;">
+            Z
+          </div>
+          <h2 class="text-xl font-bold mb-1">ظرف عيد ميلادك</h2>
+          <p class="text-xs text-white/80">اضغط لفتح الجواب والصور وتشغيل المزيكا</p>
+        </div>
       </div>
 
-      <article id="letterBox" class="letter hidden">
-        <div class="photo-tape">16 / 12</div>
-        <p style="margin-top: 0;">كل سنة وأنت طيب يا زياد،</p>
-        <p>
-          أتمنى لك سنة مليانة راحة بال، ونجاحات حقيقية، وأيام حلوة تفضل فاكرها دايماً.
-          شكراً على وجودك وعلى كل لحظة جميلة جمعتنا.
-        </p>
-        <p style="margin-bottom: 0; font-weight: 700; color: var(--navy);">عيد ميلاد سعيد 🎂</p>
-      </article>
+      <!-- مشغل صوتي -->
+      <div class="flex items-center justify-between gap-3 rounded-2xl bg-[#F3F1EC] border border-[#264388]/15 px-4 py-3 mb-5">
+        <div>
+          <p class="text-sm font-bold text-[#1B3269]">مشغل التهنئة</p>
+          <p id="trackStatus" class="text-xs text-[#556D9E]">متوقف</p>
+        </div>
+        <button id="musicBtn" type="button" class="rounded-xl bg-[#264388] text-white text-sm font-bold px-4 py-2">
+          تشغيل
+        </button>
+      </div>
 
-      <button id="soundBtn" class="btn btn-secondary hidden" type="button">تشغيل / إيقاف النغمة</button>
+      <!-- المحتوى بعد فتح الظرف -->
+      <div id="letterCard" class="hidden space-y-4" style="animation: revealUp 0.45s ease both;">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <figure class="photo-frame m-0">
+            <div class="photo-tape"></div>
+            <img src="./photo-us.jpg" alt="Roukaya and Ziad" loading="lazy" />
+            <figcaption class="text-center text-xs text-[#556D9E] mt-2">Roukaya &amp; Ziad</figcaption>
+          </figure>
+
+          <figure class="photo-frame m-0">
+            <div class="photo-tape"></div>
+            <img src="./ziad.jpg" alt="Ziad" loading="lazy" />
+            <figcaption class="text-center text-xs text-[#556D9E] mt-2">16 / 12</figcaption>
+          </figure>
+        </div>
+
+        <article class="rounded-2xl bg-white border border-[#264388]/15 p-5 leading-8 text-[#1B3269]">
+          <p class="font-bold text-[#264388] mb-2">كل سنة وأنت طيب يا زياد 🎂</p>
+          <p class="text-[15px] mb-2">
+            سنة جديدة سعيدة عليك، مليانة راحة بال ونجاح وتفاصيل حلوة تفضل معاك طول السنة.
+          </p>
+          <p class="text-xs text-[#556D9E] m-0">Bazı ruhlar evvelden aşinadır birbirlerine…</p>
+        </article>
+      </div>
     </main>
   </div>
 
   <script>
     (function () {
-      const CORRECT_PIN = '1612';
-      const inputs = Array.from(document.querySelectorAll('.pin-input'));
+      const PIN = '1612';
+      const inputs = Array.from(document.querySelectorAll('.pin-box'));
       const form = document.getElementById('pinForm');
       const pinRow = document.getElementById('pinRow');
-      const errorMsg = document.getElementById('errorMsg');
+      const pinError = document.getElementById('pinError');
       const lockScreen = document.getElementById('lockScreen');
       const giftScreen = document.getElementById('giftScreen');
-      const envelopeTrigger = document.getElementById('envelopeTrigger');
-      const letterBox = document.getElementById('letterBox');
-      const soundBtn = document.getElementById('soundBtn');
+      const envelopeBtn = document.getElementById('envelopeBtn');
+      const letterCard = document.getElementById('letterCard');
+      const musicBtn = document.getElementById('musicBtn');
+      const trackStatus = document.getElementById('trackStatus');
 
       inputs[0].focus();
 
-      inputs.forEach((input, idx) => {
-        input.addEventListener('input', () => {
-          input.value = input.value.replace(/\D/g, '').slice(0, 1);
-          if (input.value && idx < inputs.length - 1) {
-            inputs[idx + 1].focus();
-          }
+      inputs.forEach((el, i) => {
+        el.addEventListener('input', () => {
+          el.value = el.value.replace(/\D/g, '').slice(0, 1);
+          if (el.value && i < inputs.length - 1) inputs[i + 1].focus();
         });
-
-        input.addEventListener('keydown', (e) => {
-          if (e.key === 'Backspace' && !input.value && idx > 0) {
-            inputs[idx - 1].focus();
-          }
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !el.value && i > 0) inputs[i - 1].focus();
         });
       });
 
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const entered = inputs.map((i) => i.value).join('');
-        if (entered === CORRECT_PIN) {
-          errorMsg.textContent = '';
+        const code = inputs.map((el) => el.value).join('');
+        if (code === PIN) {
+          pinError.textContent = '';
           lockScreen.classList.add('hidden');
           giftScreen.classList.remove('hidden');
         } else {
-          errorMsg.textContent = 'الرمز غير صحيح، جرّب مرة أخرى.';
-          pinRow.classList.remove('shake');
+          pinError.textContent = 'الرمز غلط، جرّب تاني.';
+          pinRow.style.animation = 'none';
           void pinRow.offsetWidth;
-          pinRow.classList.add('shake');
-          inputs.forEach((i) => (i.value = ''));
+          pinRow.style.animation = 'shakePin 0.35s ease';
+          inputs.forEach((el) => (el.value = ''));
           inputs[0].focus();
         }
       });
 
       let audioCtx = null;
-      let chimeTimer = null;
-      let playing = false;
+      let timer = null;
+      let isPlaying = false;
+      const notes = [523.25, 659.25, 783.99, 659.25];
+      let idx = 0;
 
-      function playNote(freq, duration) {
+      function playTone(freq) {
         if (!audioCtx) return;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -316,63 +274,57 @@
         osc.frequency.value = freq;
         gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.05);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.85);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + duration + 0.02);
+        osc.stop(audioCtx.currentTime + 0.9);
       }
 
-      function startChime() {
-        const notes = [523.25, 659.25, 783.99, 659.25];
-        let step = 0;
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        audioCtx = audioCtx || new AudioContextClass();
+      function startMusic() {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        audioCtx = audioCtx || new Ctx();
         if (audioCtx.state === 'suspended') audioCtx.resume();
-        playing = true;
-        playNote(notes[0], 0.9);
-        chimeTimer = setInterval(() => {
-          step = (step + 1) % notes.length;
-          playNote(notes[step], 0.9);
-        }, 1100);
+        isPlaying = true;
+        musicBtn.textContent = 'إيقاف';
+        trackStatus.textContent = 'شغال الآن';
+        playTone(notes[idx % notes.length]);
+        timer = setInterval(() => {
+          idx += 1;
+          playTone(notes[idx % notes.length]);
+        }, 1050);
       }
 
-      function stopChime() {
-        playing = false;
-        if (chimeTimer) {
-          clearInterval(chimeTimer);
-          chimeTimer = null;
+      function stopMusic() {
+        isPlaying = false;
+        musicBtn.textContent = 'تشغيل';
+        trackStatus.textContent = 'متوقف';
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
         }
       }
 
-      function openEnvelope() {
-        envelopeTrigger.classList.add('hidden');
-        letterBox.classList.remove('hidden');
-        soundBtn.classList.remove('hidden');
-        startChime();
+      function openGift() {
+        envelopeBtn.classList.add('is-open');
+        letterCard.classList.remove('hidden');
+        if (!isPlaying) startMusic();
       }
 
-      envelopeTrigger.addEventListener('click', openEnvelope);
-      envelopeTrigger.addEventListener('keydown', (e) => {
+      envelopeBtn.addEventListener('click', openGift);
+      envelopeBtn.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openEnvelope();
+          openGift();
         }
       });
 
-      soundBtn.addEventListener('click', () => {
-        if (playing) {
-          stopChime();
-          soundBtn.textContent = 'تشغيل النغمة';
-        } else {
-          startChime();
-          soundBtn.textContent = 'إيقاف النغمة';
-        }
+      musicBtn.addEventListener('click', () => {
+        if (isPlaying) stopMusic();
+        else startMusic();
       });
     })();
   </script>
 </body>
 </html>
-
-
